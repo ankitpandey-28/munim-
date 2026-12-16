@@ -1,0 +1,470 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #065F46;
+  --primary-dark: #022C22;
+  --primary-glow: #10B981;
+  --primary-light: #ECFDF5;
+  --accent: #F59E0B;
+  --accent-hover: #D97706;
+  --bg-app: #FAF8F5;
+  --surface: #FFFFFF;
+  --text-main: #0F172A;
+  --text-muted: #64748B;
+  --color-owed: #E11D48;
+  --color-received: #059669;
+  --color-listening: #3B82F6;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background-color: #FAF8F5;
+  color: #0F172A;
+  font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', system-ui, -apple-system, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ambient Subtle Grain/Pattern for authentic Bahi-Khata tactile feel */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.025;
+  pointer-events: none;
+  background-image: radial-gradient(#000 1px, transparent 1px);
+  background-size: 16px 16px;
+  z-index: 9999;
+}
+
+/* Ensure minimum 64px touch target on interactive elements in primary flows */
+.touch-target-64 {
+  min-height: 64px;
+  min-width: 64px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================================================
+   Standardized Button System (Consolidated into core variants + state)
+   ========================================================================= */
+.btn-primary {
+  background-color: #065F46;
+  color: #FFFFFF;
+  font-weight: 800;
+  border-radius: 1rem; /* rounded-2xl */
+  padding: 0.625rem 1rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+.btn-primary:hover {
+  background-color: #022C22;
+}
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background-color: #FFFFFF;
+  color: #0F172A;
+  font-weight: 700;
+  border: 1px solid #E2E8F0;
+  border-radius: 1rem; /* rounded-2xl */
+  padding: 0.625rem 1rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+.btn-secondary:hover {
+  background-color: #F8FAFC;
+  border-color: #CBD5E1;
+}
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: #475569;
+  font-weight: 700;
+  border-radius: 1rem;
+  padding: 0.5rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+.btn-ghost:hover {
+  background-color: #F1F5F9;
+  color: #0F172A;
+}
+
+.btn-action-credit {
+  background-color: #FFF1F2;
+  color: #E11D48;
+  border: 1px solid #FECDD3;
+  font-weight: 800;
+  border-radius: 0.75rem; /* rounded-xl */
+  padding: 0.4rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+  transition: all 0.15s ease;
+}
+.btn-action-credit:hover {
+  background-color: #FFE4E6;
+}
+.btn-action-credit:active {
+  transform: scale(0.97);
+}
+
+.btn-action-payment {
+  background-color: #ECFDF5;
+  color: #059669;
+  border: 1px solid #A7F3D0;
+  font-weight: 800;
+  border-radius: 0.75rem; /* rounded-xl */
+  padding: 0.4rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+  transition: all 0.15s ease;
+}
+.btn-action-payment:hover {
+  background-color: #D1FAE5;
+}
+.btn-action-payment:active {
+  transform: scale(0.97);
+}
+
+.btn-action-proof {
+  background-color: #F1F5F9;
+  color: #334155;
+  border: 1px solid #E2E8F0;
+  font-weight: 700;
+  border-radius: 0.75rem; /* rounded-xl */
+  padding: 0.4rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+  transition: all 0.15s ease;
+}
+.btn-action-proof:hover {
+  background-color: #E2E8F0;
+  color: #0F172A;
+}
+.btn-action-proof:active {
+  transform: scale(0.97);
+}
+
+/* Typography tokens for readability in bright sunlight */
+.amount-hero {
+  font-size: 2.25rem; /* 36px */
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.amount-card {
+  font-size: 2rem; /* 32px */
+  line-height: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Owed vs Received strict colors */
+.text-owed {
+  color: #E11D48 !important;
+}
+
+.bg-owed-soft {
+  background-color: #FFE4E6 !important;
+}
+
+.text-received {
+  color: #059669 !important;
+}
+
+.bg-received-soft {
+  background-color: #D1FAE5 !important;
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.glass-dock {
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Pulsating Microphone Rings Animation */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.75);
+  }
+  70% {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 28px rgba(59, 130, 246, 0);
+  }
+  100% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+@keyframes pulse-gold {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(245, 158, 11, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+
+@keyframes soundbar {
+  0%, 100% {
+    height: 6px;
+  }
+  50% {
+    height: 28px;
+  }
+}
+
+.animate-pulse-mic {
+  animation: pulse-ring 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+.soundbar-anim {
+  animation: soundbar 1s ease-in-out infinite;
+}
+
+/* =========================================================================
+   Microphone Centerpiece: Floating Levitation & Radiating Bubble Animations
+   ========================================================================= */
+
+@keyframes mic-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes mic-ground-shadow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(0.62);
+    opacity: 0.12;
+  }
+}
+
+@keyframes mic-bubble-expand {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+}
+
+@keyframes mic-bubble-expand-large {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.6;
+  }
+  60% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes live-soundbar {
+  0% {
+    transform: scaleY(0.25);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scaleY(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes mic-bubble-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(-8px) scale(1.25);
+    opacity: 1;
+  }
+}
+
+.animate-mic-float {
+  animation: mic-float 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-mic-shadow {
+  animation: mic-ground-shadow 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-mic-bubble-1 {
+  animation: mic-bubble-expand 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-mic-bubble-2 {
+  animation: mic-bubble-expand-large 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite 1.2s;
+  will-change: transform, opacity;
+}
+
+.animate-mic-bubble-3 {
+  animation: mic-bubble-expand 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite 0.6s;
+  will-change: transform, opacity;
+}
+
+.animate-mic-sparkle-1 {
+  animation: mic-bubble-float 3.4s ease-in-out infinite;
+}
+
+.animate-mic-sparkle-2 {
+  animation: mic-bubble-float 4.2s ease-in-out infinite 1.5s;
+}
+
+/* Hide scrollbars smoothly for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth custom scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.4);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.7);
+}
+
+/* Smooth active button depression */
+.btn-tactile {
+  transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+}
+.btn-tactile:active {
+  transform: scale(0.96);
+}
+
+/* Shimmer shine effect for buttons and amount cards */
+@keyframes shimmer-sweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-shine {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-sweep 3s infinite linear;
+}
+
+/* Ambient organic glow for Kirana ledger feel */
+.bg-ambient-canvas {
+  background-color: #FAF8F5;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(6, 95, 70, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.05) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(225, 29, 72, 0.02) 0px, transparent 60%);
+}
+
+/* Card 3D hover elevation */
+.card-hover-elevate {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-hover-elevate:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.07), 0 4px 10px -2px rgba(0, 0, 0, 0.03);
+}
